@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f4ee" />
+    <meta name="description" content="A private, browser-only password strength analyzer." />
+    <title>Password Strength Analyzer</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="Cipher Check home">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>CIPHER CHECK</span>
+        </a>
+        <div class="privacy-indicator"><span aria-hidden="true"></span> LOCAL ANALYSIS</div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">PASSWORD HEALTH / 01</p>
+          <h1 id="page-title">Make your<br /><em>next password</em><br />a good one.</h1>
+          <p class="intro-copy">A clear read on strength, patterns, and what to improve. Your password stays right here in your browser.</p>
+        </section>
+
+        <section class="analyzer" aria-label="Password analyzer">
+          <div class="analyzer-head">
+            <label for="password-input">Your password</label>
+            <span class="local-tag"><span aria-hidden="true"></span> NEVER SENT</span>
+          </div>
+          <div class="password-field">
+            <input id="password-input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Type a password to begin" aria-describedby="password-note" />
+            <button id="visibility-toggle" class="icon-button" type="button" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+            </button>
+          </div>
+          <p id="password-note" class="field-note">Analysis runs locally. Nothing is saved or transmitted.</p>
+
+          <div class="score-row" aria-live="polite">
+            <div class="score-copy">
+              <span class="eyebrow">STRENGTH</span>
+              <strong id="strength-label">Waiting for input</strong>
+            </div>
+            <div class="score-meter" id="score-meter" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="metrics" aria-live="polite">
+            <div class="metric"><span class="metric-label">LENGTH</span><strong id="length-value">0 chars</strong><span id="length-detail" class="metric-detail">Aim for 14+</span></div>
+            <div class="metric"><span class="metric-label">COMPLEXITY</span><strong id="complexity-value">-</strong><span id="complexity-detail" class="metric-detail">Character variety</span></div>
+            <div class="metric"><span class="metric-label">UNIQUENESS</span><strong id="uniqueness-value">-</strong><span id="uniqueness-detail" class="metric-detail">Patterns &amp; repeats</span></div>
+          </div>
+
+          <div class="feedback" id="feedback" aria-live="polite">
+            <span class="feedback-mark" aria-hidden="true">i</span>
+            <p>Enter a password to see what's working and what could be stronger.</p>
+          </div>
+
+          <div class="suggestions">
+            <div class="suggestions-heading">
+              <div><p class="eyebrow">NEED A FRESH START?</p><h2>Try a suggestion</h2></div>
+              <button id="generate-button" class="text-button" type="button">Generate</button>
+            </div>
+            <div class="suggestion-list" id="suggestion-list" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <aside class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true">i</span>
+          <p><strong>Private by design.</strong> This tool never sends your password anywhere. Strength is an estimate, not a guarantee; don't reuse passwords across accounts.</p>
+        </aside>
+      </main>
+
+      <footer><span>CIPHER CHECK</span><span>GOOD SECURITY STARTS WITH YOU.</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
